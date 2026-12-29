@@ -1,6 +1,6 @@
 # Security
 
-The current supported release series is 0.1.x.
+The current supported release series is 0.2.x. Update from 0.1.x for the legacy interoperability correction.
 
 Do not use MCP Compatibility Lab as a sandbox. It launches the local command that you specify with your process privileges. The lab sends discovery/metadata requests, but the server may behave however its implementation chooses. Run only reviewed, trusted binaries under appropriate OS isolation when necessary. Do not run commands from issue comments, unreviewed scripts, or remote package URLs.
 

@@ -38,6 +38,12 @@ class CliTests(unittest.TestCase):
                 self.assertEqual(report["selected_protocol"], version)
                 self.assertEqual((report["pages"], report["tools"]), (2, 2))
 
+    def test_legacy_server_info_types(self):
+        self.fixture("legacy_blank_version", "ok", "pass", "--protocol", LEGACY)
+        for case in ("legacy_bad_version_type", "legacy_missing_version"):
+            with self.subTest(case=case):
+                self.fixture(case, "invalid_server_info", "fail", "--protocol", LEGACY)
+
     def test_legacy_counteroffer(self):
         for case, version in (("old_legacy", "2025-06-18"),
                               ("old_legacy_2025_03", "2025-03-26"),

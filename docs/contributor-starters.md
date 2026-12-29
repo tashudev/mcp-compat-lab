@@ -14,11 +14,11 @@ These are scoped suggestions, not evidence of incoming outside contributions.
 
 **Acceptance:** Pin the optional test-only validator and check every synthetic report against `schemas/report-v1.json`; verify a deliberately malformed report is rejected. Keep runtime dependencies empty and base suite offline.
 
-## Add a real SDK stdio smoke-test example
+## Extend the real SDK stdio smoke-test example
 
-**Why:** Bundled synthetic fixtures do not establish compatibility with independent SDK implementations.
+**Why:** The pinned official Python SDK v1/v2 checks now exist. Coverage of other SDKs and revisions remains open.
 
-**Acceptance:** Build a tiny read-only toy server using a pinned public official MCP SDK release and one profile. Document the pinned dependencies, install instructions, exact probe command, and actual result. No real tool invocation, secrets or remote services. Keep optional integration isolated from base suite.
+**Acceptance:** Add a tiny read-only toy server for a different, pinned public official MCP SDK release or implementation and at least one profile. Document the pinned dependencies, install instructions, exact probe command, and actual result. No real tool invocation, secrets or remote services. Keep optional integration isolated from base suite.
 
 ## Improve schema advisory coverage
 

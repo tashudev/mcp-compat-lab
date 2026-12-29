@@ -356,7 +356,9 @@ def inspect_server(command, protocol=MODERN, limits=Limits()):
             if not isinstance(selected, str) or selected not in LEGACY_VERSIONS:
                 raise ProbeError("unsupported_protocol")
             info = result.get("serverInfo")
-            if not isinstance(info, dict) or not all(isinstance(info.get(k), str) and info[k]
+            # The legacy Implementation schema requires string types, not
+            # nonempty strings. SDK 2.4.1 emits an empty version by default.
+            if not isinstance(info, dict) or not all(isinstance(info.get(k), str)
                 for k in ("name", "version")):
                 raise ProbeError("invalid_server_info")
         caps = _capabilities(result)
