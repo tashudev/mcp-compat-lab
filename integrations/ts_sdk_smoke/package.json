@@ -1,0 +1,8 @@
+{
+  "name": "mcp-compat-lab-ts-sdk-smoke",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {"node": "24.24.0"},
+  "dependencies": {"@modelcontextprotocol/server": "2.6.0", "zod": "4.6.7"}
+}
