@@ -14,6 +14,8 @@ The packaged fixture server lives in `src/mcp_compat_lab/fixtures.py`. Add an or
 
 For a new diagnostic, add a CLI subprocess test in `tests/test_cli.py` that verifies status, fixed code, and exit code. A fixture must never echo secrets in a report. The checker should not include arbitrary server-provided strings in errors. New reports must keep existing v1 fields compatible; breaking changes need a new report version and migration notes.
 
+For interoperability contributions, see the [SDK smoke integration guide](integrations/sdk_smoke/README.md). Keep third-party SDKs in their own optional environment and document an actual result for the exact pin.
+
 Use small, readable functions and the Python standard library when practical. Avoid broad refactors, hidden network requests or extra dependencies. If a dependency is necessary, explain why and pin the tested version in CI. Do not submit generated or fabricated test results.
 
 New checks should be grounded in an explicit MCP/JSON-RPC rule, or clearly labeled as a lab resource policy/advisory. Report limits and unsupported behavior honestly. No pull request is guaranteed to be accepted, and no security scan of untrusted endpoints is in scope.

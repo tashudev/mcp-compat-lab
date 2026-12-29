@@ -11,6 +11,7 @@ CASES = (
     "unexpected_request", "huge_frame", "no_tools", "duplicate_tool",
     "notification", "old_legacy", "secret_marker", "wrong_union", "trailing_frame",
     "stderr_noise", "bad_stdout", "old_legacy_2025_03", "old_legacy_2024_11",
+    "legacy_blank_version", "legacy_bad_version_type", "legacy_missing_version",
 )
 
 
@@ -78,6 +79,12 @@ def run(case, protocol):
                 version = "2030-11-25"
             result = {"protocolVersion": version, "capabilities": caps,
                       "serverInfo": {"name": "synthetic fixture", "version": "0.1.0"}}
+            if case == "legacy_blank_version":
+                result["serverInfo"]["version"] = ""
+            elif case == "legacy_bad_version_type":
+                result["serverInfo"]["version"] = 7
+            elif case == "legacy_missing_version":
+                del result["serverInfo"]["version"]
         elif method == "tools/list" and (modern or initialized):
             first = "cursor" not in params
             name = "fixture.lookup" if first or case == "duplicate_tool" else "fixture.describe"

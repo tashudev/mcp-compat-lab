@@ -1,6 +1,8 @@
 # MCP Compatibility Lab
 
-**Know whether a local MCP server can complete discovery before attaching it to an agent.**
+**Test a local MCP server before attaching it to Claude Code, Codex, or any MCP client.**
+
+MCP Compatibility Lab is an independent CLI for debugging MCP stdio discovery and running reproducible JSON-RPC compatibility checks in CI. No affiliation with any MCP host is implied.
 
 A small Python CLI for inspecting local Model Context Protocol **stdio** servers. Verify the 2026 stateless discovery exchange or the older handshake, follow tool-list pagination, and catch malformed JSON-RPC, mismatched response IDs, timeouts, and basic tool metadata errors. Export a compact JSON report with stable diagnostic codes for your CI.
 
@@ -8,9 +10,11 @@ A small Python CLI for inspecting local Model Context Protocol **stdio** servers
 
 ## Quickstart
 
-Python 3.11 or newer; no runtime dependencies. Build backend is pinned to the locally tested version. Install from this repository:
+Python 3.11 or newer; no runtime dependencies. Build backend is pinned to the locally tested version. Install from the repository:
 
 ```sh
+git clone https://github.com/tashudev/mcp-compat-lab.git
+cd mcp-compat-lab
 python -m pip install .
 mcp-compat demo
 ```
@@ -36,6 +40,19 @@ Prefer absolute paths. The default profile is the 2026-07-28 specification. Ther
 
 Options: `--timeout SECONDS` (per exchange, 0.1–60, default 3), `--max-pages N` (1–100, default 20). No cancellation message is sent after a timeout: this short-lived probe immediately closes the subprocess instead. The lab also limits response frames to 256 KiB, tool entries to 4096, cursor length to 1024 characters, and unsolicited messages to 64. These are lab resource limits, not MCP-wide limits. A large but valid server can exceed them.
 
+## Real SDK compatibility
+
+The v0.2.0 probe was run against two **independently maintained official Python SDK releases**, not only our handwritten controls. Each local SDK server exposes two harmless toy tool definitions; a separate marker checks that their implementations were not invoked.
+
+| SDK package | 2025-11-25 handshake | 2026-07-28 discovery |
+|---|---|---|
+| Official Python SDK `mcp==1.29.0` | Pass ([report](examples/official-sdk-v1-report.json)) | Not tested; legacy line |
+| Official Python SDK `mcp==2.4.1` | Pass ([report](examples/official-sdk-v2-report.json)) | Pass ([same report](examples/official-sdk-v2-report.json)) |
+
+These are observed Python 3.12 local stdio smoke results for exactly these implementations and protocol profiles, not certification of the SDK or all MCP servers. In the v2 legacy profile an initial smoke exposed a false rejection of an empty server-version string. v0.2.0 corrects that schema mismatch; the regression also rejects missing or non-string values.
+
+Reproduce the official SDK tests in separate virtual environments using the [pinned integration instructions](integrations/sdk_smoke/README.md), or inspect the [sample report](examples/sample-probe-report.json) and [full synthetic control run](examples/synthetic-controls.json).
+
 ## What is checked?
 
 | Area | 2026-07-28 | 2025-11-25 handshake profile |
@@ -59,6 +76,8 @@ mcp-compat fixture healthy > report.json
 mcp-compat fixture bad_schema > rejection.json
 ```
 
+See a [real example probe report](examples/sample-probe-report.json) and the [SDK report files](integrations/sdk_smoke/README.md).
+
 Exit code 0 means the bounded probe passed or produced a metadata advisory; 1 means it failed; 2 is a command-line usage error. Demo exit 0 means all declared control outcomes matched. In CI, inspect `status` if warnings must also fail your own gate.
 
 The versioned [report schema](schemas/report-v1.json) documents the machine-readable fields. Reports contain aggregate counts, protocol revision, stage, and fixed code only. The server's name, tool names, input schema contents, log output, raw messages, arguments, and environment variables are not included.
@@ -75,13 +94,13 @@ See [SECURITY.md](SECURITY.md) for responsible use and reporting.
 
 ## Contribute
 
-Start with [CONTRIBUTING.md](CONTRIBUTING.md). The fixture suite is deliberately small and dependency-free; contributions should include a failing test and a deterministic positive/negative control when relevant.
+Browse [open tasks for contributors](https://github.com/tashudev/mcp-compat-lab/issues). Start with [CONTRIBUTING.md](CONTRIBUTING.md). The fixture suite is deliberately small and dependency-free; contributions should include a failing test and a deterministic positive/negative control when relevant.
 
-[Starter contribution proposals](docs/contributor-starters.md) include concrete acceptance criteria (suggestions, **not open assigned issues**):
+[Starter contribution proposals](docs/contributor-starters.md) include concrete acceptance criteria and additional context:
 - Add a safe malformed-response fixture for a new JSON-RPC edge case.
 - Extend input-schema structural checks, with a valid counterexample test.
 - Improve the report-schema validation test or CI documentation.
-- Add a real local MCP SDK smoke test using offline, pinned dependencies and a benign toy server (no credentials).
+- Extend the existing pinned official SDK integration to another documented SDK/hosted protocol implementation in a benign local stdio test (no credentials or remote endpoints).
 
 ## Protocol references
 

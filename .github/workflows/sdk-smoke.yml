@@ -1,0 +1,33 @@
+name: Official MCP SDK smoke
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  interoperability:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        sdk: [v1, v2]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r integrations/sdk_smoke/requirements-${{ matrix.sdk }}.txt
+      - run: python -m pip install .
+      - run: python -m pip check
+      - run: python integrations/sdk_smoke/run.py | tee official-sdk-report.json
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: official-sdk-${{ matrix.sdk }}-report
+          path: official-sdk-report.json
+          if-no-files-found: ignore
+          retention-days: 7

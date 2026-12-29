@@ -1,0 +1,16 @@
+{
+  "report_version": 1,
+  "lab_version": "0.2.0",
+  "requested_protocol": "2026-07-28",
+  "selected_protocol": "2026-07-28",
+  "status": "pass",
+  "stage": "complete",
+  "code": "ok",
+  "pages": 2,
+  "tools": 2,
+  "nonstandard_names": 0,
+  "duplicate_names": 0,
+  "notifications": 0,
+  "cleanup": "graceful",
+  "tools_executed": 0
+}
