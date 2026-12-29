@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MCP Compatibility Lab probe report v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "report_version", "lab_version", "requested_protocol", "selected_protocol",
+    "status", "stage", "code", "pages", "tools", "nonstandard_names",
+    "duplicate_names", "notifications", "cleanup", "tools_executed"
+  ],
+  "properties": {
+    "report_version": {"const": 1},
+    "lab_version": {"type": "string"},
+    "requested_protocol": {"enum": ["2026-07-28", "2025-11-25"]},
+    "selected_protocol": {"enum": [null, "2026-07-28", "2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"]},
+    "status": {"enum": ["pass", "warn", "fail"]},
+    "stage": {"enum": ["launch", "discover", "initialize", "tools/list", "complete", "cleanup"]},
+    "code": {"type": "string", "pattern": "^[a-z_]+$"},
+    "pages": {"type": "integer", "minimum": 0},
+    "tools": {"type": "integer", "minimum": 0},
+    "nonstandard_names": {"type": "integer", "minimum": 0},
+    "duplicate_names": {"type": "integer", "minimum": 0},
+    "notifications": {"type": "integer", "minimum": 0},
+    "cleanup": {"enum": ["not_run", "graceful", "forced", "failed"]},
+    "tools_executed": {"const": 0}
+  }
+}
