@@ -1,0 +1,51 @@
+{
+  "report_version": 1,
+  "kind": "official_typescript_sdk_smoke",
+  "node_version": "v24.24.0",
+  "sdk_version": "2.6.0",
+  "lab_version": "0.2.0",
+  "results": [
+    {
+      "profile": "2026-07-28",
+      "status": "pass",
+      "fixture_tool_invoked": false,
+      "report": {
+        "report_version": 1,
+        "lab_version": "0.2.0",
+        "requested_protocol": "2026-07-28",
+        "selected_protocol": "2026-07-28",
+        "status": "pass",
+        "stage": "complete",
+        "code": "ok",
+        "pages": 1,
+        "tools": 2,
+        "nonstandard_names": 0,
+        "duplicate_names": 0,
+        "notifications": 0,
+        "cleanup": "graceful",
+        "tools_executed": 0
+      }
+    },
+    {
+      "profile": "2025-11-25",
+      "status": "pass",
+      "fixture_tool_invoked": false,
+      "report": {
+        "report_version": 1,
+        "lab_version": "0.2.0",
+        "requested_protocol": "2025-11-25",
+        "selected_protocol": "2025-11-25",
+        "status": "pass",
+        "stage": "complete",
+        "code": "ok",
+        "pages": 1,
+        "tools": 2,
+        "nonstandard_names": 0,
+        "duplicate_names": 0,
+        "notifications": 0,
+        "cleanup": "graceful",
+        "tools_executed": 0
+      }
+    }
+  ]
+}

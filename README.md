@@ -42,16 +42,17 @@ Options: `--timeout SECONDS` (per exchange, 0.1–60, default 3), `--max-pages N
 
 ## Real SDK compatibility
 
-The v0.2.0 probe was run against two **independently maintained official Python SDK releases**, not only our handwritten controls. Each local SDK server exposes two harmless toy tool definitions; a separate marker checks that their implementations were not invoked.
+The v0.2.0 probe was run against independently maintained official Python and TypeScript SDKs, not only our handwritten controls. Each local SDK server exposes two harmless toy tool definitions; a separate marker checks that their implementations were not invoked.
 
 | SDK package | 2025-11-25 handshake | 2026-07-28 discovery |
 |---|---|---|
 | Official Python SDK `mcp==1.29.0` | Pass ([report](examples/official-sdk-v1-report.json)) | Not tested; legacy line |
 | Official Python SDK `mcp==2.4.1` | Pass ([report](examples/official-sdk-v2-report.json)) | Pass ([same report](examples/official-sdk-v2-report.json)) |
+| Official TypeScript SDK `@modelcontextprotocol/server==2.6.0` (Node 24.24.0) | Pass ([report](examples/official-ts-sdk-v2-report.json)) | Pass ([same report](examples/official-ts-sdk-v2-report.json)) |
 
-These are observed Python 3.12 local stdio smoke results for exactly these implementations and protocol profiles, not certification of the SDK or all MCP servers. In the v2 legacy profile an initial smoke exposed a false rejection of an empty server-version string. v0.2.0 corrects that schema mismatch; the regression also rejects missing or non-string values.
+These are observed local stdio smoke results (Python 3.12 probe, Node 24.24.0 for the TypeScript server) for the exact pins and profiles, not certification of an SDK or all MCP servers. In the v2 legacy profile an initial smoke exposed a false rejection of an empty server-version string. v0.2.0 corrects that schema mismatch; the regression also rejects missing or non-string values.
 
-Reproduce the official SDK tests in separate virtual environments using the [pinned integration instructions](integrations/sdk_smoke/README.md), or inspect the [sample report](examples/sample-probe-report.json) and [full synthetic control run](examples/synthetic-controls.json).
+Reproduce the official SDK tests using the [pinned Python instructions](integrations/sdk_smoke/README.md) or [separate TypeScript SDK / Node instructions](integrations/ts_sdk_smoke/README.md), or inspect the [sample report](examples/sample-probe-report.json) and [full synthetic control run](examples/synthetic-controls.json).
 
 ## What is checked?
 
