@@ -6,7 +6,7 @@ import time
 MODERN = "2026-07-28"
 VERSIONS = ("2025-11-25", "2025-06-18")
 CASES = (
-    "healthy", "bad_json", "wrong_id", "bad_schema", "cursor_cycle",
+    "healthy", "bad_json", "valid_rpc_error", "malformed_rpc_error", "wrong_id", "bad_schema", "cursor_cycle",
     "timeout", "bad_cache", "cache_scope_changed", "unsupported_version",
     "unexpected_request", "huge_frame", "no_tools", "duplicate_tool",
     "notification", "old_legacy", "secret_marker", "wrong_union", "trailing_frame",
@@ -48,6 +48,13 @@ def run(case, protocol):
             print("fixture noise " * 20000, file=sys.stderr, flush=True)
         if case == "bad_json":
             print('{"not":"valid",', flush=True)
+            continue
+        if case in {"valid_rpc_error", "malformed_rpc_error"}:
+            # Only the code type differs, so each fixture isolates the error-object rule.
+            emit({"jsonrpc": "2.0", "id": request["id"],
+                  "error": {"code": -32601 if case == "valid_rpc_error" else "-32601",
+                            "message": "RPC_ERROR_MESSAGE_SENTINEL",
+                            "data": "RPC_ERROR_DATA_SENTINEL"}})
             continue
         if case == "huge_frame":
             print("x" * 300000, flush=True)

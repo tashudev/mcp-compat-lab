@@ -65,6 +65,22 @@ class CliTests(unittest.TestCase):
             with self.subTest(case=case):
                 self.fixture(case, code)
 
+    def test_rpc_error_controls(self):
+        # Both errors must be classified independently, without exposing raw messages.
+        for version in (MODERN, LEGACY):
+            for case, code in (("valid_rpc_error", "server_rpc_error"),
+                               ("malformed_rpc_error", "invalid_rpc_error")):
+                with self.subTest(version=version, case=case):
+                    result = run_cli("fixture", case, "--protocol", version)
+                    self.assertEqual(result.returncode, 1, result.stderr)
+                    self.assertEqual(result.stderr, "")
+                    self.assertNotIn("RPC_ERROR_MESSAGE_SENTINEL", result.stdout)
+                    self.assertNotIn("RPC_ERROR_DATA_SENTINEL", result.stdout)
+                    report = json.loads(result.stdout)
+                    self.assertEqual((report["status"], report["code"]), ("fail", code))
+                    self.assertEqual(report["tools_executed"], 0)
+                    self.assertIn(report["cleanup"], {"graceful", "forced"})
+
     def test_metadata_advisory(self):
         report = self.fixture("duplicate_tool", "metadata_advisory", "warn")
         self.assertEqual(report["duplicate_names"], 1)
